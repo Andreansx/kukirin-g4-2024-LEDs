@@ -3,6 +3,10 @@
 > [!CAUTION]
 > Before doing anything, check if your LEDs are powered by a 5V cable. You can do that by taking a multimeter and measuring the voltage on the output of the power supply for your LEDs. If your LEDs are powered by a 9V power supply, there should be a way of bypassing the power supply and powering the LEDs themselves, because most LED strips are 5V anyway.   
 > Also, I am not responsible for any fried LEDs.
+> Also, you need to have basic electronics knowledge, a small precision knife, soldering iron, and some cables.
+
+> [!IMPORTANT]
+> If you just want a how-to, scroll below to [Confirmed way](#confirmed-way).   
 
 My LED strips are powered via a cable that looks like this:   
 ![power cable](./IMG_7438.webp)   
@@ -70,4 +74,36 @@ However, there is a +5V pin between LedR and LedL pins.
 Measuring the voltage between LAMP ping and +5V pin shows that there is a 5V output present:   
 ![5v](./IMG_7447.webp)    
 
+I wanted to use the +5V ping from the Headlight connector, but thank God that I measured the output with the lights turned off. 
 
+Normally (lights on), the voltage between LAMP and +5V is 5.3V:   
+![5.3v](./IMG_7454.webp)   
+
+But with the lights off, the voltage reaches even 54v:   
+![54v](./IMG_7457.webp)   
+
+So the moment you turn the lights off, your LEDs get fried. 
+
+# confirmed way
+
+Turn the main board over, you will be able to locate the Brake sensor connector. I use the right one (left side when board turned over):   
+![board](./IMG_7453.webp)   
+
+Look at the red rectangle. We will be working on two pins in that rectangle, the middle one and the leftmost one.   
+
+You need to take a precision knife and gently scrape the protective surface on the copper traces as below:   
+
+![copper traces](./IMG_7464.webp)   
+
+Next, add some solder onto these two revealed copper surfaces. Remember to use flux   
+![](./IMG_7467.webp)   
+
+Then solder wires to those two points: 
+![](./IMG_7468.webp)   
+
+The finished soldering should look like this:   
+![](./IMG_7472.webp)   
+
+And as you can see, everything works:  
+
+![](./IMG_7471.webp)   
