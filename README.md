@@ -1,5 +1,21 @@
 # LED strips on kukirin G4 2024 powered from its own 67.2V battery.
 
+> [!CAUTION]
+> Before doing anything, check if your LEDs are powered by a 5V cable. You can do that by taking a multimeter and measuring the voltage on the output of the power supply for your LEDs. If your LEDs are powered by a 9V power supply, there should be a way of bypassing the power supply and powering the LEDs themselves, because most LED strips are 5V anyway.   
+> Also, I am not responsible for any fried LEDs.
+
+My LED strips are powered via a cable that looks like this:   
+![power cable](./IMG_7438.webp)   
+Which means that the LEDs are powered by a normal 5V USB port.
+So all I need to do, is to find a 5V output somewhere on the kukirin and then connect the LEDs to that output rather than a USB port.   
+
+I cut the cable and stripped the two lines from insulation:   
+![powercable](./IMG_7440.webp)   
+
+TL;DR My first two ideas, on where to get the 5V from, were the [taillight connector](#taillight-connector) and [Main-Ctrl connector](#Main-Ctrl-connector), both of which are placed in the driver. However it is possible to power the LEDs from the main board.   
+
+## taillight connector
+
 On the driver, there is a wide connector for the taillight. 
 It outputs a always present ~13V and also a ~4V output. 
 Pin 5 seems to be GND, whereas pin 3 seems to be kind of a 5v VCC.   
@@ -13,3 +29,45 @@ However do not feel free to use those pins, even though the pin 3 seems to be un
 If you do plug something into those pins, the motor will stop spinning, unless it sees at some point that no current is being drawn from pin 3, as you can see here:   
 
 ![pins5and3-2](./IMG_7425.webp)   
+
+## Main-Ctrl connector
+
+When the kukirin is powered off (the key in the ignition is in the OFF position), the Main-Ctrl connector does not provide any power line other than the 60v straight from the battery. 
+
+> [!CAUTION]
+> Do NOT try to plug LEDs into any pins on the Main-Ctrl connector, as you might have a chance of frying the hell out of your LEDs.  
+
+![Main-Ctrl](./IMG_7439.webp)   
+
+So sadly, there is no way to connect LEDs to the driver. I mean, I could take a step-down converter and plug it into the 60v line, but I don't have one, and I wanted to try a couple of different things.   
+
+## Main board 
+
+Another possibility is on the main board, which is located on the handlebar.   
+
+### Display connector
+
+The display connector has the following pins, left to right: GND, DIN1, CLK1, TOUCH, +5V. 
+So it seems that I could plug into those two pins, take a long 20AWG cable and power the LEDs, located in the deck.   
+
+This does work, as I tried it:   
+
+![leds working](./IMG_7433.webp)
+
+However, there might be a problem here with the current. There are 32 LEDs, so they will draw even 2 Amps. 
+This much current being drawn in parallel to the display, might make the display not work.
+So I won't use the power from the Display connector.   
+
+### Headlight connector
+
+![pins on main board](./IMG_7450.webp)   
+
+Headlight connector on the other hand seems to be more promising. 
+BUT be careful not to plug LEDs to the BAT pin, because on the BAT pin there is the full voltage of the battery present:   
+![60v](./IMG_7442.webp)   
+
+However, there is a +5V pin between LedR and LedL pins.
+Measuring the voltage between LAMP ping and +5V pin shows that there is a 5V output present:   
+![5v](./IMG_7447.webp)    
+
+
