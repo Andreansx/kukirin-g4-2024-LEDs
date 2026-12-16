@@ -128,3 +128,16 @@ And surely the stable 15V is available there:
 
 I cut into the green (+15V) and black (GND) cables and made a little something so I could use the power from those two cables without disrupting the taillight power:   
 ![something](./IMG_7488.webp)   
+
+I got a LM2596 DC-DC step-down converter:  
+![LM2596](./IMG_7522.webp)   
+
+I connected it to the uncovered 15V line and by using the potentiometer, I set the output voltage to ~5V:   
+![step-down converter](./IMG_7515.webp)   
+![5v](./IMG_7519.webp)   
+
+I soldered the step-down converter onto the board on which I have the 15V supply, and also I added a 470 microfarads 25V capacitor on the output, where I connected the cable to the LED strips. The finished module looks like this:   
+![finished module](./IMG_7527.webp)   
+![finished module](./IMG_7528.webp)   
+
+![finished module](./IMG_7530.webp)   
