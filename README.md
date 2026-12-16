@@ -1,5 +1,7 @@
 # LED strips on kukirin G4 2024 powered from its own 67.2V battery.
 
+A case study and how I found out where to power custom LEDs on Kukirin from.   
+
 > [!CAUTION]
 > Before doing anything, check if your LEDs are powered by a 5V cable. You can do that by taking a multimeter and measuring the voltage on the output of the power supply for your LEDs. If your LEDs are powered by a 9V power supply, there should be a way of bypassing the power supply and powering the LEDs themselves, because most LED strips are 5V anyway.   
 > Also, I am not responsible for any fried LEDs.
@@ -84,7 +86,10 @@ But with the lights off, the voltage reaches even 54v:
 
 So the moment you turn the lights off, your LEDs get fried. 
 
-# confirmed way
+# ~~1st confirmed way~~
+
+> [!IMPORTANT]
+> This sadly does not work fully. The LEDs will work, but when they are turned on, the hall sensor in the throttle will have issues, the main one being not being able to go full speed on the kukirin.   
 
 Turn the main board over, you will be able to locate the Brake sensor connector. I use the right one (left side when board turned over):   
 ![board](./IMG_7453.webp)   
@@ -104,6 +109,22 @@ Then solder wires to those two points:
 The finished soldering should look like this:   
 ![](./IMG_7472.webp)   
 
-And as you can see, everything works:  
+And as you can see, ~~everything works~~ everything works until you want to go full speed on RACE mode:  
 
 ![](./IMG_7471.webp)   
+
+# confirmed way, step-down converter necessary
+
+On the main board, I saw that the Main-Ctrl connector has a 15V pin (green cable). 
+This 15V output is available only when the ignition is in the ON position as it goes from the main board, through the Main-Ctrl cable to the driver, and to the taillight:   
+![Main-Ctrl](./IMG_7485.webp)   
+
+First I was thinking on soldering into the 15v pin on the main board:   
+![main board 15v](./IMG_7481.webp)   
+
+But I thought that the 15v must be available in the deck of the kukirin, since the Main-Ctrl cable goes there. 
+And surely the stable 15V is available there:   
+![15v in deck](./IMG_7482.webp)   
+
+I cut into the green (+15V) and black (GND) cables and made a little something so I could use the power from those two cables without disrupting the taillight power:   
+![something](./IMG_7488.webp)   
